@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Autor {
+  id_autor    String   @id @default(uuid())
+  nombre      String
+  nacionalidad String?
+  biografia   String?
+  correo      String   @unique
+  libros      Libro[]
+}
+
+model Categoria {
+  id_categoria     String   @id @default(uuid())
+  nombre_categoria String
+  clasificacion    String
+  libros           Libro[]
+}
+
+model Libro {
+  id_libro         String   @id @default(uuid())
+  titulo           String
+  anio_publicacion Int
+  resumen          String?
+
+  autor_id     String
+  categoria_id String
+
+  autor     Autor     @relation(fields: [autor_id], references: [id_autor])
+  categoria Categoria @relation(fields: [categoria_id], references: [id_categoria])
+}
